@@ -1,0 +1,8 @@
+Flask==3.0.3
+Werkzeug==3.0.3
+Pillow==10.4.0
+rembg==2.0.57  # optional: background removal (install if you want server-side remove-bg)
+# konva is a frontend library loaded via CDN; not a Python dependency.
+
+# Note: `rembg` may not have wheels compatible with Python 3.12 on Windows.
+# If installation fails, either remove/comment the `rembg` line or use Python 3.10/3.11

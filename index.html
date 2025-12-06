@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+  <!-- LEFT SIDEBAR: Assets & Brand Settings -->
+  <section class="panel panel-left">
+    <h2>Assets & Brand</h2>
+
+    <div class="card">
+      <h3>Upload Assets</h3>
+      <p class="hint">Packshots, logos, backgrounds</p>
+      <form id="upload-form">
+        <label class="file-input-label">
+          <input type="file" id="asset-input" name="file" accept="image/*" />
+          <span>Choose Image</span>
+        </label>
+      </form>
+      <div id="asset-list" class="asset-list"></div>
+    </div>
+
+    <div class="card">
+      <h3>Template Previews</h3>
+      <div class="template-grid">
+        <button class="tpl-thumb" data-tpl="hero-image">
+          <div class="tpl-preview hero"></div>
+          <div class="tpl-label">Hero</div>
+        </button>
+        <button class="tpl-thumb" data-tpl="grid-2">
+          <div class="tpl-preview grid"></div>
+          <div class="tpl-label">Grid 2</div>
+        </button>
+        <button class="tpl-thumb" data-tpl="logo-top">
+          <div class="tpl-preview logo-top"></div>
+          <div class="tpl-label">Logo Top</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Brand Colors</h3>
+      <p class="hint">Used for template & contrast suggestions</p>
+      <div class="color-row">
+        <label>Primary</label>
+        <input type="color" id="brand-color-primary" value="#ff5722" />
+      </div>
+      <div class="color-row">
+        <label>Secondary</label>
+        <input type="color" id="brand-color-secondary" value="#ffcc00" />
+      </div>
+      <button id="apply-colors-btn" class="btn btn-secondary btn-small">
+        Apply Palette Hint
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="toggle-left" class="btn btn-ghost btn-small">Toggle Left</button>
+        <button id="load-samples" class="btn btn-secondary btn-small">Load Samples</button>
+          <button id="save-design" class="btn btn-primary btn-small">Save Local</button>
+        <label style="display:flex;align-items:center;gap:6px;margin-left:6px;color:var(--text-muted);font-size:12px">
+          <input type="checkbox" id="embed-assets" /> Embed assets
+        </label>
+        <button id="save-server" class="btn btn-primary btn-small">Save Server</button>
+        <button id="download-design" class="btn btn-accent btn-small">Download</button>
+        <button id="my-designs" class="btn btn-ghost btn-small">My Designs</button>
+        <label class="file-input-label" style="padding:4px 8px;margin:0">
+          <input type="file" id="upload-design-input" accept="application/json" />
+          <span style="font-size:11px;padding:4px 8px">Upload</span>
+        </label>
+      </div>
+      <p class="hint" style="margin-top:8px">Tip: Right-click an asset to remove background.</p>
+    </div>
+
+    <div class="card">
+      <h3>Template Suggestions</h3>
+      <select id="template-select" class="select">
+        <option value="">Select Template</option>
+        <option value="hero-image">Hero Image + CTA</option>
+        <option value="grid-2">Two Product Grid</option>
+        <option value="logo-top">Logo Top + Product Center</option>
+      </select>
+      <button id="apply-template-btn" class="btn btn-primary btn-small">
+        Apply Layout
+      </button>
+    </div>
+  </section>
+
+  <!-- CENTER: Canvas -->
+  <section class="panel panel-center">
+    <div class="card card-canvas">
+      <div class="canvas-header">
+        <div>
+          <h2>Creative Canvas</h2>
+          <p class="hint">Drag, resize, rotate elements</p>
+        </div>
+        <div class="canvas-toolbar">
+          <div class="zoom-controls">
+            <button id="zoom-out" class="btn btn-ghost btn-small">-</button>
+            <span id="zoom-level" class="hint">100%</span>
+            <button id="zoom-in" class="btn btn-ghost btn-small">+</button>
+          </div>
+          <button id="preview-btn" class="btn btn-ghost btn-small">Preview</button>
+          <button id="add-cta-btn" class="btn btn-secondary btn-small">Add CTA</button>
+          <button id="reset-canvas-btn" class="btn btn-ghost btn-small">Reset</button>
+        </div>
+      </div>
+      <div id="canvas-container" class="canvas-container"></div>
+      <div class="canvas-footer">
+        <span id="selection-info" class="hint">No element selected</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT SIDEBAR: Guideline Checker & Export -->
+  <section class="panel panel-right">
+    <div class="card">
+      <h2>Smart Guideline Checker</h2>
+      <p class="hint">Rule-based checks for retailer & brand guidance</p>
+      <button id="run-checks-btn" class="btn btn-primary btn-small">
+        Run Checks
+      </button>
+      <ul id="guideline-results" class="checklist"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Export for Platforms</h2>
+      <p class="hint">
+        Generates Square / Landscape / Story & compresses under 500KB each.
+      </p>
+      <button id="export-btn" class="btn btn-accent">
+        Export Multi-format ZIP
+      </button>
+      <div id="export-status" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h3>Helper Tips</h3>
+      <ul class="tip-list">
+        <li>Use brand colors for CTA buttons.</li>
+        <li>Keep logo visible with enough margin.</li>
+        <li>Use high-contrast text over backgrounds.</li>
+        <li>Focus on one main product or message.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+{% endblock %}
